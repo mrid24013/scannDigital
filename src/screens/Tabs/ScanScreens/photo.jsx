@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Pressable,
@@ -58,7 +57,7 @@ export default function PhotoScreen({ route, navigation, token }) {
 
   // Convierte el texto extraído a PDF local y sube ÚNICAMENTE el PDF a PythonAnywhere
   const handleGenerateAndUploadPdf = async () => {
-    if (!extractedText.trim() || busy) return;
+    if (!canGeneratePdf) return;
 
     setBusy(true);
     setErrorMessage('');
@@ -84,12 +83,18 @@ export default function PhotoScreen({ route, navigation, token }) {
     if (!id || busy) return;
     setBusy(true);
     try {
-      await downloadAndOpenPdf(token, id, `${docTitle || `documento_${id}`}.pdf`);
+      await downloadAndOpenPdf(token, id, `${docTitle}.pdf`);
     } catch (error) {
       Alert.alert('Error', error.message || 'No se pudo abrir el PDF.');
     }
     setBusy(false);
   };
+
+  const canGeneratePdf = 
+    !busy &&
+    Boolean((docTitle || '').trim()) &&
+    selectedCategory !== null &&
+    Boolean((extractedText || '').trim());
 
   return (
     <KeyboardAvoidingView
@@ -158,9 +163,9 @@ export default function PhotoScreen({ route, navigation, token }) {
       <View style={styles.actions}>
         {isScanMode && (
           <Pressable
-            style={[styles.primary, (busy || !extractedText.trim()) && styles.disabled]}
+            style={[styles.primary, !canGeneratePdf && styles.disabled]}
             onPress={handleGenerateAndUploadPdf}
-            disabled={busy || !extractedText.trim()}
+            disabled={!canGeneratePdf}
           >
             {!busy ? (
               <Text style={styles.primaryText}>Generar PDF</Text>
