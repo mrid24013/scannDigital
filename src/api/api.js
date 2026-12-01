@@ -1,6 +1,7 @@
 import { File, Paths } from 'expo-file-system';
 import { fetch as expoFetch } from 'expo/fetch';
 import { shareAsync, isAvailableAsync } from 'expo-sharing';
+import { getInfoAsync, uploadAsync, FileSystemUploadType } from 'expo-file-system/legacy';
 
 // Llamadas al servidor.
 const BASE_URL = process.env.EXPO_PUBLIC_API_URL;
@@ -99,3 +100,42 @@ export async function fetchProtectedPdfData(token, id) {
       base64
     };
   }
+
+export async function uploadPdfDocument(token, { pdfUri, title, categoryId, pageCount = 1 }) {
+    const cleanUri = pdfUri.startsWith('file://') ? pdfUri : `file://${pdfUri}`;
+    const fileInfo = await getInfoAsync(cleanUri);
+
+    if (!fileInfo.exists) {
+      throw new Error('Error en el PDF generado.');
+    }
+  
+    const parameters = {
+      title,
+      page_count: String(pageCount),
+      ...(categoryId && { category: String(categoryId) }),
+    };
+  
+    const result = await uploadAsync(DOCUMENTS_URL, cleanUri, {
+      httpMethod: 'POST',
+      uploadType: FileSystemUploadType.MULTIPART,
+      fieldName: 'file',
+      mimeType: 'application/pdf',
+      parameters,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  
+    let data = null;
+    try {
+      data = result.body ? JSON.parse(result.body) : null;
+    } catch {
+      data = result.status ? JSON.parse(result.status) : null;
+    }
+
+    if (result.status < 200 || result.status >= 300) {
+        throw new Error(`${result.status}`);
+    }
+  
+    return data;
+}

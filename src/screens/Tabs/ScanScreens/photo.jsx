@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Pressable,
@@ -133,6 +134,10 @@ export default function PhotoScreen({ route, navigation, token }) {
                 onChangeText={setExtractedText}
                 placeholder="Ej. Dorime"
               />
+
+              {errorMessage ? (
+                <Text style={styles.errorBanner}>{errorMessage}</Text>
+              ) : null}
             </>
         </ScrollView>
       ) : (
@@ -237,4 +242,12 @@ const styles = StyleSheet.create({
   },
   secondaryText: { fontSize: 16, fontWeight: '700', color: '#0f172a' },
   disabled: { opacity: 0.6 },
+  errorBanner: {
+    color: '#dc2626',
+    backgroundColor: '#fee2e2',
+    padding: 10,
+    borderRadius: 8,
+    fontSize: 13,
+    fontWeight: '600',
+  },
 });
