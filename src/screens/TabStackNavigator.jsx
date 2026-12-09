@@ -13,8 +13,9 @@ import EditScreen from './Tabs/EditScreen';
 import ScanScreen from './Tabs/ScanScreens/ScanScreen';
 import CategoriesScreen from './Tabs/CategoriesScreen';
 import ShareScreen from './Tabs/ShareScreen';
-import PhotoScreen from './Tabs/ScanScreens/photo';
+import PhotoToTextScreen from './Tabs/ScanScreens/PhotoToTextScreen';
 import PdfViewerScreen from './Tabs/ScanScreens/PdfViewerScreen';
+import ExtendedListScreen from './Tabs/ExtendedListScreen';
 
 import Tabs from '../components/Tabs';
 
@@ -34,11 +35,14 @@ function MainStack({ token }) {
       <Stack.Screen name="Tabs" options={{ headerShown: false }}>
         {(props) => <Tabs {...props} token={token} screens={screens} onAction={logout} />}
       </Stack.Screen>
-      <Stack.Screen name="Photo" options={{ headerShown: false }}>
-        {(props) => <PhotoScreen {...props} token={token} />}
+      <Stack.Screen name="PhotoToTextScreen" options={{ headerShown: false }}>
+        {(props) => <PhotoToTextScreen {...props} token={token} />}
       </Stack.Screen>
       <Stack.Screen name="PdfViewer" options={{ headerShown: false }}>
         {(props) => <PdfViewerScreen {...props} token={token} />}
+      </Stack.Screen>
+      <Stack.Screen name="ExtendedList" options={{ headerShown: false }}>
+        {(props) => <ExtendedListScreen {...props} token={token} />}
       </Stack.Screen>
     </Stack.Navigator>
   );

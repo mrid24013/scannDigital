@@ -52,11 +52,11 @@ export default function HomeScreen({ token, navigation }) {
         <View style={[styles.container, { backgroundColor: theme.background }]}>
             {loading ? (
                 <View style={styles.center}>
-                <Text style={styles.text}>Cargando...</Text>
+                    <Text style={styles.text}>Cargando...</Text>
                 </View>
             ) : errorMessage ? (
                 <View style={styles.center}>
-                <Text style={styles.errorText}>{errorMessage}</Text>
+                    <Text style={styles.errorText}>{errorMessage}</Text>
                 </View>
             ) : (
                 <FlatList
@@ -71,10 +71,9 @@ export default function HomeScreen({ token, navigation }) {
                     renderItem={({ item }) => (
                         <View style={styles.gridItem}>
                             <Text
-                                style={styles.categoryLabel}
                                 numberOfLines={1}
                             >
-                                {item.category_detail?.name || 'Sin categoria'}
+                                {item.category_detail?.name}
                             </Text>
                             
                             <View style={styles.docSheet}>
@@ -114,7 +113,7 @@ export default function HomeScreen({ token, navigation }) {
 const styles = StyleSheet.create({
     container: { flex: 1 },
     gridItem: { width: '31%' },
-    gridContent: { paddingHorizontal: 12, paddingTop: 14, paddingBottom: 100 },
+    gridContent: { paddingHorizontal: 12, paddingTop: 14, paddingBottom: 20 },
     columnWrapper: { justifyContent: 'flex-start', gap: 12, marginBottom: 22 },
     center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
     text: { fontSize: 17, fontWeight: '600', textAlign: 'center' },

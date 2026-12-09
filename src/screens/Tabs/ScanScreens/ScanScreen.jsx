@@ -1,6 +1,6 @@
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View, Linking } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Alert, AppState, Pressable, StyleSheet, Text, View, Linking } from 'react-native';
 import { saveCopyToDocuments } from '../../../data/storage';
 
 export default function ScanScreen({ navigation }) {
@@ -9,12 +9,20 @@ export default function ScanScreen({ navigation }) {
   const [busy, setBusy] = useState(false);
   const [permission, requestPermission] = useCameraPermissions();
   const cameraRef = useRef(null);
+
+  // Refrescar permisos para evitar problemas de cache
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextState) => {
+      if (nextState === 'active' && !permission?.granted) {
+        requestPermission();
+      }
+    });
+
+    return () => subscription.remove();
+  }, [permission?.granted, requestPermission]);
+
   const handleOpenSettings = async () => {
     await Linking.openSettings();
-  };
-  const toggleFacing = () => {
-    setReady(false);
-    setFacing((current) => (current === 'back' ? 'front' : 'back'));
   };
   const toggleFlash = () => {
     setFlash((current) => (current === 'off' ? 'on' : current === 'on' ? 'off' : current === 'off'));
@@ -26,7 +34,7 @@ export default function ScanScreen({ navigation }) {
     try {
       const photo = await cameraRef.current.takePictureAsync({ quality: 0.8 });
       const permanentUri = saveCopyToDocuments(photo.uri);
-      navigation.navigate('Photo', { uri: permanentUri });
+      navigation.navigate('PhotoToTextScreen', { uri: permanentUri });
     } catch (error) {
       Alert.alert('Error', 'No se pudo guardar una copia permanente de la foto.');
     }

@@ -13,7 +13,7 @@ import { downloadAndOpenPdf, loadCategories, uploadPdfDocument } from '../../../
 import { previewUri } from '../../../data/data';
 import { convertTextToPdf, extractTextFromImage } from '../../../data/documentScanner';
 
-export default function PhotoScreen({ route, navigation, token }) {
+export default function PhotoToTextScreen({ route, navigation, token }) {
   const { screen, uri, mode, id, title: initialTitle } = route.params || {};
   const isEditMode = mode === 'edit';
   const isViewMode = mode === 'view';
@@ -27,7 +27,7 @@ export default function PhotoScreen({ route, navigation, token }) {
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
 
-  // Al recibir la foto desde la cámara: extraer texto localmente (OCR) y cargar categorías
+  // Al recibir la foto desde la camara: extraer texto localmente (OCR) y cargar categorias
   useEffect(() => {
     if (!isScanMode || !photoUri) return;
     async function processCapturedPhoto() {
@@ -55,7 +55,7 @@ export default function PhotoScreen({ route, navigation, token }) {
     processCapturedPhoto();
   }, [isScanMode, photoUri, token]);
 
-  // Convierte el texto extraído a PDF local y sube ÚNICAMENTE el PDF a PythonAnywhere
+  // Convierte el texto extraido a PDF y sube el PDF a API
   const handleGenerateAndUploadPdf = async () => {
     if (!canGeneratePdf) return;
 
@@ -188,7 +188,6 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   scroll: { flex: 1 },
   scrollContent: { padding: 16, gap: 12 },
-  previewImage: { width: '100%', height: 380, borderRadius: 12, backgroundColor: '#000' },
   label: { fontSize: 13, fontWeight: '600' },
   input: {
     borderRadius: 10,
